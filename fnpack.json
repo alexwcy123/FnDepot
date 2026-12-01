@@ -26,6 +26,17 @@
       "is_docker": false,
       "service_port": "",
       "releases": {
+        "1.4.1": {
+          "changelog": "fnmedia-ext 1.4.1 正式版更新内容\n\n指定线路播放闭环（小雅 / 网盘 / 盘搜）\n二级目录墙指定线路播放全程不竞速：固定线路/手动卡不带 auto=1，续播与选集菜单保留所选线路。\n小雅冷启动 410 修复：媒体映射缺失时按 store/持久绑定现场恢复；brief 缺失兜底（folders 快照），杜绝幻影卡回退 CMS。\n小雅电视剧选集（Episode 形状）与自动连播：真实片长回填（relay/本地 ffprobe/源探测缓存）、整剧媒体登记、基础季 guid 锁线。\n小雅 CDN 连接韧性：建连重试 + 探测失败回退 httpx 直抓头部，兼容版本 302 直链不受 CONNECT 重置影响。\n盘搜（PanSou）出画修复：转存死锁占位根因消除、媒体映射持久化（重启可恢复）、iOS 进度回写不再误跳过。\n网盘 302 原画直连：阿里/UC 签名直链免 Cookie；夸克 CDN 强制 Cookie 为平台硬约束，保留服务端中转（Web 206 Range）。\n\n媒体库与分类\n在线媒体库三级目录：库 → 视频分类（库内二级目录，Web/App 同形状）→ 资源 → 线路墙；一级不再平铺未分类资源。\n分类跨源归一（保守同义词表）；「在一级目录显示伦理片分类」管理台开关默认关，涉未成年/非自愿硬红线永久屏蔽。\n分类资源首屏提速：密集缓冲快照持久化、跨源并发翻页、……",
+          "updated_at": "2026-11-30T21:30:53+08:00",
+          "packages": {
+            "all": {
+              "download_url": "https://github.com/yujian0815/fnmedia-ext/releases/download/v1.4.1/fnmedia-ext-1.4.1-full.fpk",
+              "sha256": "d7cdd29f8b73b8d8d7c163c65b2c6228125bcd7ee0fcb00dfa8c18f7bcd351f2",
+              "size": 28188425
+            }
+          }
+        },
         "1.4.0": {
           "changelog": "插件接管开关\n\n管理页概览新增「插件接管」开关。二次确认后真正停止并禁用扩展服务，自动恢复飞牛官方影视 socket，不再只是隐藏扩展内容。\n关闭后管理页随之退出，可在飞牛应用中心重新启动插件；启动时同时恢复开机启用。\n状态接口如实反映接管状态，调度失败会返回错误，不会误报关闭成功。\n\n关于页与内容过滤\n\n支付宝 / 微信赞赏码移动到关于页顶部，保留项目介绍、版本更新、TMDB 配置与免责声明。\n修复部分源站「伦理片」等分类被误归入普通电影库的问题。\n海量媒体库增加来源、路由分类、条目类型三层过滤；普通搜索、榜单绑定与热门聚合同步补齐条目级防线。\n常规电影、剧集、动漫、综艺分类及播放、选线、竞速策略不变；已明确授权的独立媒体库行为不变，硬红线始终生效。\n\n发布与验证\n\n后续 Beta 版本及时发布，Release 说明统一为不含更新条目的预发布提示；正式版继续使用审查后的完整说明并更新 Moo。\n全量 666 项测试、v0.2.42 播放基线、公开构建安检、管理页 JavaScript 与 Python/Shell 语法检查通过。",
           "updated_at": "2026-11-21T11:19:13+08:00",
@@ -269,6 +280,22 @@
       "is_docker": false,
       "service_port": "7983",
       "releases": {
+        "1.2.17.29.3": {
+          "changelog": "柠檬音乐 v1.2.17.29.3\n\n相对 v1.2.17.29.1 的功能与体验更新。\n\n更新内容\n\n音乐库 / Web\n收藏艺人卡片、最近 / 最多播放入口与曲库展示打磨\n页面切换卡顿优化：路由 CSS 就绪再展示、曲库 hydrate 延后\n搜索历史记录；头像缓存与 ETag 刷新更稳\n\n电台\n公共目录取消收藏需确认；搜索历史\n网页全屏 + 屏幕全屏：紧凑顶栏、图标筛选、保留 Tab 与底栏布局\nSubsonic getCoverArt 支持 rb- / ir- 电台封面（见 docs/radio.md、docs/subsonic.md）\n\n下载 / 格式\nm4a / Atmos 等按容器正确识别，避免误当无损 FLAC\n\nSubsonic / OpenSubsonic\n最多播放、最近播放等歌曲级列表与封面能力完善\n电台封面客户端对接说明写入文档\n\n文档\nREADME 介绍全平台 箭头音乐（Amcfy）：经 Subsonic 接入柠檬（iOS / Android / TV / 车机 / Windows / macOS / 鸿蒙 / Linux）\n\n安装 / 更新\n\nx86：lemon-music-1.2.17.29.3-x86.fpk\nARM：lemon-music-1.2.17.29.3-arm.fpk",
+          "updated_at": "2026-12-01T13:27:42+08:00",
+          "packages": {
+            "arm": {
+              "download_url": "https://github.com/jia070310/lemon-muisc/releases/download/v1.2.17.29.3/lemon-music-1.2.17.29.3-arm.fpk",
+              "sha256": "b34457402e3a0b6e435ed054158a3506417edadb53b2780c48924636e648162f",
+              "size": 7026834
+            },
+            "x86": {
+              "download_url": "https://github.com/jia070310/lemon-muisc/releases/download/v1.2.17.29.3/lemon-music-1.2.17.29.3-x86.fpk",
+              "sha256": "a3724854ccc374ace22ee9cb05d8eea4430d2d9b74bf8b84f585970c3140b629",
+              "size": 7026795
+            }
+          }
+        },
         "1.2.17.29.1": {
           "changelog": "柠檬音乐 v1.2.17.29.1\n\n相对 v1.2.17.29 的小版本更新。\n\n更新内容\n\nSubsonic / OpenSubsonic\n修复 getAlbumList2?type=recent：按 recentPlays / scrobble 最近播放，不再误用文件 mtime\n柠檬自定义扩展 songLists：getNewestSongs（最近添加歌曲）、getRecentSongs（最近播放歌曲）\n柠檬自定义扩展 dailyMix：getDailyMix（本地每日推荐，同日同用户稳定）\ngetRecentSongs / 最近播放专辑支持 Web 侧 local:路径 解析；scrobble 写入路径 key 与 Web 对齐\n文档：docs/subsonic.md#song-lists-api\n\n文档\nREADME 增加赞赏说明与微信赞赏码\n\n安装 / 更新\n\nx86：lemon-music-1.2.17.29.1-x86.fpk\nARM：lemon-music-1.2.17.29.1-arm.fpk",
           "updated_at": "2026-11-30T01:45:43+08:00",
