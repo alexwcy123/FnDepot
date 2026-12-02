@@ -280,6 +280,22 @@
       "is_docker": false,
       "service_port": "7983",
       "releases": {
+        "1.2.18": {
+          "changelog": "柠檬音乐 v1.2.18\n\n本版重点\n\n开发者签名 FPK：飞牛开发者证书签名；开发者名称对齐为 jia07；应用包名登记后可应用内静默升级（「立即更新」默认开启）\n版本号改为纯 x.y.z（符合 fnpack / 上架规范；承接原 1.2.17.29.4 / 1.2.17-294）\n公共目录本地索引：服务端静默缓存 Radio Browser 元数据到 SQLite；Web / Subsonic 搜索与热门、国内目录优先读本地，降低外网超时；搜索结果回写索引；页面展示缓存数量与本页本地/外网条数\n修复应用内升级在已有向导参数时误判失败；保留 LEMONALLOWINAPPUPDATE=0 可关闭静默升级\n\n安装 / 更新\n\nx86：lemon-music-1.2.18-x86.fpk\nARM：lemon-music-1.2.18-arm.fpk\n\n若仍在未签名侧载版，建议先到 应用中心 → 手动安装 本签名包一次；之后可用关于页「立即更新」。",
+          "updated_at": "2026-12-02T22:25:52+08:00",
+          "packages": {
+            "arm": {
+              "download_url": "https://github.com/jia070310/lemon-muisc/releases/download/v1.2.18/lemon-music-1.2.18-arm.fpk",
+              "sha256": "f10651466c71e4bb8c4c80d4a9d43276716c745d29afe63d4987fda29a0b0735",
+              "size": 6864365
+            },
+            "x86": {
+              "download_url": "https://github.com/jia070310/lemon-muisc/releases/download/v1.2.18/lemon-music-1.2.18-x86.fpk",
+              "sha256": "265afebc1c9ae22cde4e526607692116a1b66f9196b8e1f31c3881a17e500c8f",
+              "size": 6864367
+            }
+          }
+        },
         "1.2.17.29.3": {
           "changelog": "柠檬音乐 v1.2.17.29.3\n\n相对 v1.2.17.29.1 的功能与体验更新。\n\n更新内容\n\n音乐库 / Web\n收藏艺人卡片、最近 / 最多播放入口与曲库展示打磨\n页面切换卡顿优化：路由 CSS 就绪再展示、曲库 hydrate 延后\n搜索历史记录；头像缓存与 ETag 刷新更稳\n\n电台\n公共目录取消收藏需确认；搜索历史\n网页全屏 + 屏幕全屏：紧凑顶栏、图标筛选、保留 Tab 与底栏布局\nSubsonic getCoverArt 支持 rb- / ir- 电台封面（见 docs/radio.md、docs/subsonic.md）\n\n下载 / 格式\nm4a / Atmos 等按容器正确识别，避免误当无损 FLAC\n\nSubsonic / OpenSubsonic\n最多播放、最近播放等歌曲级列表与封面能力完善\n电台封面客户端对接说明写入文档\n\n文档\nREADME 介绍全平台 箭头音乐（Amcfy）：经 Subsonic 接入柠檬（iOS / Android / TV / 车机 / Windows / macOS / 鸿蒙 / Linux）\n\n安装 / 更新\n\nx86：lemon-music-1.2.17.29.3-x86.fpk\nARM：lemon-music-1.2.17.29.3-arm.fpk",
           "updated_at": "2026-12-01T13:27:42+08:00",
