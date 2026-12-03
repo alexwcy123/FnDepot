@@ -280,6 +280,22 @@
       "is_docker": false,
       "service_port": "7983",
       "releases": {
+        "1.2.19": {
+          "changelog": "柠檬音乐 v1.2.19\n\n本版重点\n\nOpenSubsonic / Subsonic 补齐：getSongsByGenre；扩展 sonicSimilarity（getSonicSimilarTracks / findSonicPath）、transcoding（getTranscodeDecision / getTranscodeStream）、topSongsByArtistId、apiKeyAuthentication\ngetOpenSubsonicExtensions 按协议改为无需鉴权；stream 支持 timeOffset 转码起点（transcodeOffset）\n网络歌单扩展 onlinePlaylists：searchOnlinePlaylists / getOnlinePlaylist；分享 / Now Playing / Play Queue / 用户管理 / 聊天 / Jukebox 等协议能力对齐\napiKey 冲突鉴权返回 43、无效 key 返回 44\n应用内静默升级：规范化 update/task 的 customParameters / apiScope；遇 10030 时自动换载荷重试；错误信息带 RPC 路由便于排查\n\n安装 / 更新\n\nx86：lemon-music-1.2.19-x86.fpk\nARM：lemon-music-1.2.1……",
+          "updated_at": "2026-12-04T00:41:33+08:00",
+          "packages": {
+            "arm": {
+              "download_url": "https://github.com/jia070310/lemon-muisc/releases/download/v1.2.19/lemon-music-1.2.19-arm.fpk",
+              "sha256": "97b25cb60cb92f7d11111c19cd989a0f53baf09b6cf6616f029622f5e1bfc652",
+              "size": 6880760
+            },
+            "x86": {
+              "download_url": "https://github.com/jia070310/lemon-muisc/releases/download/v1.2.19/lemon-music-1.2.19-x86.fpk",
+              "sha256": "e9ca24d87435eb9f931debac270bfa6974d1650f55070c4e80c46137c890c372",
+              "size": 6880727
+            }
+          }
+        },
         "1.2.18": {
           "changelog": "柠檬音乐 v1.2.18\n\n本版重点\n\n开发者签名 FPK：飞牛开发者证书签名；开发者名称对齐为 jia07；应用包名登记后可应用内静默升级（「立即更新」默认开启）\n版本号改为纯 x.y.z（符合 fnpack / 上架规范；承接原 1.2.17.29.4 / 1.2.17-294）\n公共目录本地索引：服务端静默缓存 Radio Browser 元数据到 SQLite；Web / Subsonic 搜索与热门、国内目录优先读本地，降低外网超时；搜索结果回写索引；页面展示缓存数量与本页本地/外网条数\n修复应用内升级在已有向导参数时误判失败；保留 LEMONALLOWINAPPUPDATE=0 可关闭静默升级\n\n安装 / 更新\n\nx86：lemon-music-1.2.18-x86.fpk\nARM：lemon-music-1.2.18-arm.fpk\n\n若仍在未签名侧载版，建议先到 应用中心 → 手动安装 本签名包一次；之后可用关于页「立即更新」。",
           "updated_at": "2026-12-02T22:25:52+08:00",
