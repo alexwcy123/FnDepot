@@ -26,6 +26,17 @@
       "is_docker": false,
       "service_port": "",
       "releases": {
+        "1.4.5": {
+          "changelog": "fnmedia-ext v1.4.5\n\nGuard 登录\n每个 Guard 资源站可保存自己的网页登录页 URL，重开登录弹窗自动回填；支持清除，仅 Guard 原生源可写。\n保存 Cookie 时按过期时间、domain、path、secure 过滤，播放请求只带仍然有效的登录态。\n拒绝非法 Cookie 名值（CR/LF/分号），Cookie 文件权限 0600。\n未取得有效 Cookie 时保留原有登录态，不再清空；管理台反馈准确。\n同一站点重复打开复用现有 Chromium 会话，避免会话累积。\n\n验证\n新增 6 项 Guard 登录 Cookie / 登录页 URL 回归。\n全量测试、公开源码剥离与 v0.2.42 播放基准回归。\n未触碰 v0.2.42 秒播 / 选线 / 竞速 / 清单 / 分片语义。",
+          "updated_at": "2026-12-06T03:55:14+08:00",
+          "packages": {
+            "all": {
+              "download_url": "https://github.com/yujian0815/fnmedia-ext/releases/download/v1.4.5/fnmedia-ext-1.4.5-full.fpk",
+              "sha256": "3b54eaad44e8b2cfdc0361d8d1ebb6e620b3fc7c2e30eda68b3ac1935a325e9c",
+              "size": 28849197
+            }
+          }
+        },
         "1.4.1": {
           "changelog": "fnmedia-ext 1.4.1 正式版更新内容\n\n指定线路播放闭环（小雅 / 网盘 / 盘搜）\n二级目录墙指定线路播放全程不竞速：固定线路/手动卡不带 auto=1，续播与选集菜单保留所选线路。\n小雅冷启动 410 修复：媒体映射缺失时按 store/持久绑定现场恢复；brief 缺失兜底（folders 快照），杜绝幻影卡回退 CMS。\n小雅电视剧选集（Episode 形状）与自动连播：真实片长回填（relay/本地 ffprobe/源探测缓存）、整剧媒体登记、基础季 guid 锁线。\n小雅 CDN 连接韧性：建连重试 + 探测失败回退 httpx 直抓头部，兼容版本 302 直链不受 CONNECT 重置影响。\n盘搜（PanSou）出画修复：转存死锁占位根因消除、媒体映射持久化（重启可恢复）、iOS 进度回写不再误跳过。\n网盘 302 原画直连：阿里/UC 签名直链免 Cookie；夸克 CDN 强制 Cookie 为平台硬约束，保留服务端中转（Web 206 Range）。\n\n媒体库与分类\n在线媒体库三级目录：库 → 视频分类（库内二级目录，Web/App 同形状）→ 资源 → 线路墙；一级不再平铺未分类资源。\n分类跨源归一（保守同义词表）；「在一级目录显示伦理片分类」管理台开关默认关，涉未成年/非自愿硬红线永久屏蔽。\n分类资源首屏提速：密集缓冲快照持久化、跨源并发翻页、……",
           "updated_at": "2026-11-30T21:30:53+08:00",
