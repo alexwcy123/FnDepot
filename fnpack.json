@@ -26,6 +26,17 @@
       "is_docker": false,
       "service_port": "",
       "releases": {
+        "1.4.7": {
+          "changelog": "1.4.7 — 2026-12-08（正式版：弹幕与在线媒体库修复 / 订阅与网盘登录）\n\n在线媒体库兜底：官方 /v/api/v1/mediadb/sum 鉴权失败（invalid sign）或返回非对象时，不再把错误原样透传给客户端，改为 code=0 空对象后继续注入虚拟库计数；mediadb/list 与 mediadb/sum 同时接受 GET/POST（部分 TV/Android 客户端用 POST，此前直接 501），列表在官方返回异常形状时也始终由插件虚拟库兜底，避免整页“加载不出片源”。\n弹幕各端播放：新增自带弹幕的 Web 播放页 /v/danmaku/play?guid=…（内置 hls.js + 自研 canvas 引擎，D 开关/透明度/字号/速度/偏移，设置存本地）；新增 /v/danmaku/api/v2/ danmuapi 协议反代（TV/手机/iOS 把弹幕接口填 http://<NAS>:<端口>/v/danmaku 即可，不必直连组件端口；未启用回 503、OPTIONS 204+CORS）；管理台弹幕卡加「打开弹幕播放页」「复制客户端弹幕地址」。Web 端另有原生播放器自动注入：代理层在 /v/ 的 HTML 响应里补一个 <script src=\"/v/danmaku/inject.js\" defer>，脚本按 guid 取片名/季/集、叠……",
+          "updated_at": "2026-12-08T07:37:54+08:00",
+          "packages": {
+            "all": {
+              "download_url": "https://github.com/yujian0815/fnmedia-ext/releases/download/v1.4.7/fnmedia-ext-1.4.7-full.fpk",
+              "sha256": "bc69a1d307f1dbe63d1cb572b13cd63435e24f5acc9e7e288ae9d8621fec0c25",
+              "size": 29275542
+            }
+          }
+        },
         "1.4.6": {
           "changelog": "fnmedia-ext v1.4.6\n\n本版合并 1.4.116 的后端能力与管理台改进，同时继续以 v0.2.42 的秒播、选线、竞速、清单与分片语义为不可变基线。默认路径不增加额外等待，新增能力均带开关或仅在明确条件下生效。\n\n新增与合并\n\n模块级承接 1.4.116：115 / 光鸭登录、Python 站源、独立库与聚合库、文字模糊搜索、片头裁剪、片名海报、视频转码与去模糊、DRPY 独立 JS 源的分类与探活、独立库分类探测。\n管理台新增 4 组卡片：115 / 光鸭登录，转码与画面处理（含按源片头裁剪），Python 站源，聚合库；全部使用管理台对话层，不使用原生弹窗。\n引擎管理页收敛为单一「引擎源列表」：Guard 原生、DRPY、Python、T4 统一管理，不再重复展示多套列表；旧安卓内置死源不再显示；新增一键测活（Guard 首页优先，直播源跳过空分类）与坏源一键删除（内置源隐藏、导入源移除）。\n线路墙：完整墙落盘复用（LRU、TTL 6 小时、原子写），partial 墙不缓存，刷新/强制刷新绕过；测试进程不读写真实缓存。\n续播、片头裁剪、线路显示名、搜索结果线路墙等开关按原语义接线；搜索线路墙默认关闭，保持「一张卡带集数/季数聚合、点开直接播最优线」的默认形态。\n\n修复\n\n合并回归：补齐丢失的 helper、修复 Python 源探活、默认优先级、内置站注册、……",
           "updated_at": "2026-12-06T17:04:04+08:00",
