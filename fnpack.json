@@ -26,6 +26,17 @@
       "is_docker": false,
       "service_port": "",
       "releases": {
+        "1.4.14": {
+          "changelog": "v1.4.14 正式版\n\n小内存机器不再被吃满（内存按机器档位限额）\n新增按 cgroup 限额/物理内存自动分档的限额器：1G/2G 机器自动收紧缓存与子进程预算，软限时只裁可重算的展示缓存（播放清单、线路记忆、在途请求一律不动）。\n真凶是 glibc 按核数开 malloc arena（20 核最多 160 个），多线程 Python 释放的堆回不到系统：加上 MALLOCARENAMAX=2 后同一负载 uvicorn 690MB→260MB；\n海量库快照（90MB+66MB JSON）改为按预算加载、JSONL 流式落盘、窗口 LRU 淘汰；\nJVM 子进程 -Xmx 限额（短内存档 96m）、常驻数 6→2，node 侧按档位限制 heap；\ntools/apply-mem-limits.sh 按机器内存写 systemd MemoryHigh/MemoryMax（幂等，--dry-run 可预演），安装/升级时自动执行，新装机无需手工配置。\n本机实测：fnmedia-ext 820MB→约 320-540MB（模拟 1G 档位 cgroup 340MB、uvicorn 260MB），引擎 443MB→约 30-90MB。\n\n驱动「解析并接入」对引擎专属结构直接登记引擎源\n无头浏览器渲染站（列表由 JS 加载）与栏目/单词式详情站（/dianying/zhiwodejie……",
+          "updated_at": "2026-12-12T12:15:04+08:00",
+          "packages": {
+            "all": {
+              "download_url": "https://github.com/yujian0815/fnmedia-ext/releases/download/v1.4.14/fnmedia-ext-1.4.14-full.fpk",
+              "sha256": "958c684631de5c63190b32742b5da16ea24069ed3ba02a9a5d58982c3cb0cf9a",
+              "size": 29934120
+            }
+          }
+        },
         "1.4.13": {
           "changelog": "v1.4.13 正式版\n\n搜索不再「时有时无」(#142)\n同一关键词 15 分钟内结果只增不减：按 guid 并集、线路更全者胜出；排序确定性（同名同年>同名>包含 -> 线路数 -> 名称）；有相关命中才剔除完全无关条目。实测 庆余年 9→19→19→19→25、凡人修仙传 2→12→12→12→12。\n\n海量四库支持 TVBox 源 (#141)\ncsp 走引擎 home、心魔走配置分类表取分类；首页头部少量条目补详情拿线路，guard 类源限时 25s。诊断与「立即重建海量库」按钮如实报来源/路由/失败原因。实测 routes 52→73，四库全部可用。\n\n驱动解析兼容\nplayeraaaa 播放器链取回最终 m3u8；\n混淆 id（数字+随机字母+固定后缀）与单引号 href、直链选集；\n停用域名/SPA/空壳页给出具体探测原因。\n\n播放/选线/竞速/清单/分片与 v0.2.42 基线一致，未触碰播放策略。",
           "updated_at": "2026-12-11T14:36:21+08:00",
