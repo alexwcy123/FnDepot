@@ -26,6 +26,17 @@
       "is_docker": false,
       "service_port": "",
       "releases": {
+        "1.4.26": {
+          "changelog": "豆瓣测试给出可诊断结论（#157）：豆瓣被限流/软封禁时仍返回 200 + 空数组，旧实现把这种情况和真正的网络故障一律报成「豆瓣连接失败」。现在分别显示：接口可达但返回 0 条（限流，附耗时与已自动暂停的剩余秒数）、HTTP 状态码（如 403）、网络不可达（附异常摘要）；直连失败会用已配置的代理再试一次并标注走的是代理；豆瓣开关未启用时也会直接点明。\nsuggest 被限流时自动改用移动检索接口（#157）：subjectsuggest 返回空数组即改用 m.douban.com 的 rexxar 检索（两套限流互不影响），命中后照常取详情/演员/剧照，封面与元数据不再整批回落。判定与真实取数走同一条路径，测试结果显示「已自动改用移动检索接口」。",
+          "updated_at": "2026-12-15T12:05:46+08:00",
+          "packages": {
+            "all": {
+              "download_url": "https://github.com/yujian0815/fnmedia-ext/releases/download/v1.4.26/fnmedia-ext-1.4.26-full.fpk",
+              "sha256": "af8474f527298527336c2d6391504928030dbea75aa4ef0c85d6bf909057b3b3",
+              "size": 30046801
+            }
+          }
+        },
         "1.4.19": {
           "changelog": "1.4.19 — 2026-12-14（正式版：红果原生内核误判 Node 版本过低）\n\n播放/选线/竞速/清单/分片与 v0.2.42 基线一致，未触碰播放策略；本版为部署路径的缺陷修复。\n\n红果原生内核「一键部署」总是提示「Node.js 版本过低（v18.20.4），原生模式需要 20+」，即使应用中心已装 Node 22/24/26（#152）：检测脚本只认 /var/apps/nodejs/target/bin/node 这一种布局，并优先取 PATH 上的 node；而 fnOS 新版把 Node 装在 /vol3/@appcenter/nodejsv24/bin/node（包内没有 target 层），PATH 上又常是系统自带 v18 —— 于是明明装了 v26 也被判成「版本过低」，还把这个误判写进了 systemd ExecStart。现在会扫描 /var/apps、/vol/@appcenter、/vol/@appdata 三种根目录下的 <包>/bin/node 与 <包>/target/bin/node 两种布局，逐个取版本、优先选 ≥20 且最高的那一个（并缓存，避免重复探测）；诊断面板与报错会带上实际选中的路径，安装失败时能一眼看出选的是哪个 node。\n\n升级说明\n\n升级后到「播放 → 红果短剧 → 原生内核」重新点一次「一键部署」即可（旧的 sys……",
           "updated_at": "2026-12-14T13:40:40+08:00",
