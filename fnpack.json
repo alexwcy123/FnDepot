@@ -26,6 +26,17 @@
       "is_docker": false,
       "service_port": "",
       "releases": {
+        "1.4.74": {
+          "changelog": "1.4.74 — 2026-12-22（修复点击海报卡顿与自更新后应用中心显示未启用，#176）\n\n修复点击海报/进入详情时偶发卡顿几秒，以及自更新后应用中心仍显示「启用」的问题：\n\n全源目录刷新不再重复落库：proxy/app.py 的 schedulefolderfullfallback 启动的全源聚合任务传 persistfirstscreen=False，目标 brief 由 commitfoldergeneration 权威提交，producer 完结时再异步持久化，避免软超时后在事件循环上对几十个命中 brief 逐个 mergesourceresults 重建索引，导致同时到达的 play/info、mediadb/list 等请求排队 3–6 秒。\n首屏持久化移出事件循环：aggregatebriefs 的 commitfirstscreen 改为 async，通过 persistsearchserialized（线程 + 串行锁）在 asyncio.tothread 中落库；producer final 的持久化也移到线程，保持索引重建互斥的同时不再阻塞事件循环。\n自更新后同步应用中心状态（#176）：proxy/updater.py 生成的 apply-update.sh 在 install.sh 完成且服务 active 后调用 appcenter-cli s……",
+          "updated_at": "2026-12-22T21:07:53+08:00",
+          "packages": {
+            "all": {
+              "download_url": "https://github.com/yujian0815/fnmedia-ext/releases/download/v1.4.74/fnmedia-ext-1.4.74-full.fpk",
+              "sha256": "35c2bd0010a5e6d5cc113d93cfdfd8126c2159ce3b6de0a3c32c6aad37d13e2e",
+              "size": 30212815
+            }
+          }
+        },
         "1.4.72": {
           "changelog": "1.4.72 — 2026-12-21（修复低配 NAS 红果转码冷启动超时重来与线路墙冷启动漏小雅卡，#143）\n\n修复 issue #143 中低配 NAS（Celeron J3455 / 4GB RAM）播放红果短剧冷启动偶发 HTTP Error、CPU 长时间冲高、切换下一集必须重试几次才正常的问题，并修复小雅线路冷启动首次打开线路墙漏卡：\n\n红果慢硬件转码超时不再杀进程：proxy/assets/hongguo-web/core/server/src/compat-tc.js 在等待分片超时后，如果转码 worker 仍存活就不再 killWorker，只让本次分片请求返回 503（Retry-After 2）；客户端重试继续复用同一 worker，不再每次超时都从 /stream 整集下载/解密重新开始。新增 HONGGUOTCWAITMS（默认 15000，范围 100–60000）可调整等待窗口。\niOS 红果冷启动首包延长等待：proxy/app.py 的 iosrelay 仅对红果线路冷启动的首个探针/首个正式 Range 使用 RELAYHONGGUOCOLDWAIT = 30.0 秒等待窗口，给低配 NAS 的整集下载+解密+首片转码留出时间；其他线路仍保持探针 10s、首个 Range 12s，已交付后的拖动/续播窗口不变。\n线路墙冷启动不再漏小雅卡：p……",
           "updated_at": "2026-12-21T17:49:34+08:00",
