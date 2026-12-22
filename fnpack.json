@@ -26,6 +26,17 @@
       "is_docker": false,
       "service_port": "",
       "releases": {
+        "1.4.72": {
+          "changelog": "1.4.72 — 2026-12-21（修复低配 NAS 红果转码冷启动超时重来与线路墙冷启动漏小雅卡，#143）\n\n修复 issue #143 中低配 NAS（Celeron J3455 / 4GB RAM）播放红果短剧冷启动偶发 HTTP Error、CPU 长时间冲高、切换下一集必须重试几次才正常的问题，并修复小雅线路冷启动首次打开线路墙漏卡：\n\n红果慢硬件转码超时不再杀进程：proxy/assets/hongguo-web/core/server/src/compat-tc.js 在等待分片超时后，如果转码 worker 仍存活就不再 killWorker，只让本次分片请求返回 503（Retry-After 2）；客户端重试继续复用同一 worker，不再每次超时都从 /stream 整集下载/解密重新开始。新增 HONGGUOTCWAITMS（默认 15000，范围 100–60000）可调整等待窗口。\niOS 红果冷启动首包延长等待：proxy/app.py 的 iosrelay 仅对红果线路冷启动的首个探针/首个正式 Range 使用 RELAYHONGGUOCOLDWAIT = 30.0 秒等待窗口，给低配 NAS 的整集下载+解密+首片转码留出时间；其他线路仍保持探针 10s、首个 Range 12s，已交付后的拖动/续播窗口不变。\n线路墙冷启动不再漏小雅卡：p……",
+          "updated_at": "2026-12-21T17:49:34+08:00",
+          "packages": {
+            "all": {
+              "download_url": "https://github.com/yujian0815/fnmedia-ext/releases/download/v1.4.72/fnmedia-ext-1.4.72-full.fpk",
+              "sha256": "0329ef9e684f18fd74e8d70b9f12a616dfce6d691c825d12c8f58dbeff93de55",
+              "size": 30204709
+            }
+          }
+        },
         "1.4.68": {
           "changelog": "飞牛影视在线扩展 v1.4.68",
           "updated_at": "2026-12-20T17:27:10+08:00",
