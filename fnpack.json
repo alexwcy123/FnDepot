@@ -26,6 +26,17 @@
       "is_docker": false,
       "service_port": "",
       "releases": {
+        "1.4.95": {
+          "changelog": "修复\n\niOS/飞牛播放器播放部分普通 CMS 线路（如 ❤百度 dbm3u8）时，media/range 302 后 relay 返回 502 remuxfailed，而 Web 端可正常播放。\n根因：上游 HLS 分片 URL 伪装为 .jpeg（实际为 JPEG 头 + MPEG-TS），ffmpeg 的 HLS 解复用器默认按扩展名白名单拒绝 .jpeg 分片；Web 端走插件分片代理不受该限制。\n修复：iOS relay 与 ffprobe 对 HLS 输入关闭 extensionpicky 扩展名校验（仅 HLS 目标；MP4/红果直出 MP4 不传该 HLS 选项），并回退 1.4.94 无效的普通 CMS Referer 重试。\n不改变播放选线、竞速、清单与分片策略。\n\n验证\n\n全量测试 3062 passed, 53 skipped, 15 warnings, 503 subtests passed。\n未触碰播放选线/竞速/清单策略；仅修复 iOS relay/ffprobe 的 HLS 输入扩展名校验。",
+          "updated_at": "2026-12-24T01:03:59+08:00",
+          "packages": {
+            "all": {
+              "download_url": "https://github.com/yujian0815/fnmedia-ext/releases/download/v1.4.95/fnmedia-ext-1.4.95-full.fpk",
+              "sha256": "a1b22aa27cb184b99ac1239bca1fa31886114dcbac818d6e47f976764b82550d",
+              "size": 30299707
+            }
+          }
+        },
         "1.4.74": {
           "changelog": "1.4.74 — 2026-12-22（修复点击海报卡顿与自更新后应用中心显示未启用，#176）\n\n修复点击海报/进入详情时偶发卡顿几秒，以及自更新后应用中心仍显示「启用」的问题：\n\n全源目录刷新不再重复落库：proxy/app.py 的 schedulefolderfullfallback 启动的全源聚合任务传 persistfirstscreen=False，目标 brief 由 commitfoldergeneration 权威提交，producer 完结时再异步持久化，避免软超时后在事件循环上对几十个命中 brief 逐个 mergesourceresults 重建索引，导致同时到达的 play/info、mediadb/list 等请求排队 3–6 秒。\n首屏持久化移出事件循环：aggregatebriefs 的 commitfirstscreen 改为 async，通过 persistsearchserialized（线程 + 串行锁）在 asyncio.tothread 中落库；producer final 的持久化也移到线程，保持索引重建互斥的同时不再阻塞事件循环。\n自更新后同步应用中心状态（#176）：proxy/updater.py 生成的 apply-update.sh 在 install.sh 完成且服务 active 后调用 appcenter-cli s……",
           "updated_at": "2026-12-22T21:07:53+08:00",
